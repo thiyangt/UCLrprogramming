@@ -1,52 +1,10 @@
 [
   {
-    "objectID": "lesson2.html",
-    "href": "lesson2.html",
-    "title": "Lesson 2: Documenting with Rmrkdown",
+    "objectID": "nn.html",
+    "href": "nn.html",
+    "title": "Neural Network with R",
     "section": "",
-    "text": "library(tidyverse)\nlibrary(knitr)"
-  },
-  {
-    "objectID": "lesson2.html#background-of-the-study",
-    "href": "lesson2.html#background-of-the-study",
-    "title": "Lesson 2: Documenting with Rmrkdown",
-    "section": "Background of the Study",
-    "text": "Background of the Study\nThis is an introduction to RMarkdown."
-  },
-  {
-    "objectID": "lesson2.html#objectives",
-    "href": "lesson2.html#objectives",
-    "title": "Lesson 2: Documenting with Rmrkdown",
-    "section": "Objectives",
-    "text": "Objectives"
-  },
-  {
-    "objectID": "lesson2.html#significance",
-    "href": "lesson2.html#significance",
-    "title": "Lesson 2: Documenting with Rmrkdown",
-    "section": "Significance",
-    "text": "Significance\n\nOutline\n\nItem 1\nItem 2\nItem 3"
-  },
-  {
-    "objectID": "about.html",
-    "href": "about.html",
-    "title": "About",
-    "section": "",
-    "text": "Lecturer-in-charge: Dr Thiyanga S. Talagala, Senior Lectuer, University of Sri Jayewardenepura."
-  },
-  {
-    "objectID": "about.html#lecture-1-24-may-2026",
-    "href": "about.html#lecture-1-24-may-2026",
-    "title": "About",
-    "section": "Lecture 1: 24 May 2026",
-    "text": "Lecture 1: 24 May 2026\nTopics to cover:\n\nIntroduction to R and RStudio\nData structures\nSimplifying vector creation\nHandling missing values\nLogical operators\n\nAdditional reading: Chapter 1, Chapter 2"
-  },
-  {
-    "objectID": "about.html#lecture-2-7-july-2026",
-    "href": "about.html#lecture-2-7-july-2026",
-    "title": "About",
-    "section": "Lecture 2: 7 July 2026",
-    "text": "Lecture 2: 7 July 2026\nLink to the book\n\nLogical operators: Chapter 5\nData import and export: In-class demo\nDocumenting with RMarkdown: In-class demo\nIntroduction to tidyverse: Chapter 7\ntibble, pipe operator, factors: Chapter 7\nData wrangling with tidyr and dplyr: Chapter 8\n\nScript file\nRmarkdown file"
+    "text": "Research question:\n“Can penguin species be predicted using physical measurements such as bill length, bill depth, flipper length, and body mass?”\n\n\nPackages\n\nlibrary(palmerpenguins)\n\n\nAttaching package: 'palmerpenguins'\n\n\nThe following objects are masked from 'package:datasets':\n\n    penguins, penguins_raw\n\nlibrary(caret)\n\nLoading required package: ggplot2\n\n\nLoading required package: lattice\n\nlibrary(nnet)\nlibrary(tidyverse)\n\n── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──\n✔ dplyr     1.2.1     ✔ readr     2.1.6\n✔ forcats   1.0.1     ✔ stringr   1.6.0\n✔ lubridate 1.9.4     ✔ tibble    3.3.1\n✔ purrr     1.2.1     ✔ tidyr     1.3.2\n\n\n── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──\n✖ dplyr::filter() masks stats::filter()\n✖ dplyr::lag()    masks stats::lag()\n✖ purrr::lift()   masks caret::lift()\nℹ Use the conflicted package (&lt;http://conflicted.r-lib.org/&gt;) to force all conflicts to become errors\n\n\n\n\nPrepare the dataset\n\ndata(penguins)\npenguins_ml &lt;- penguins %&gt;%\n  select(\n    species,\n    bill_length_mm,\n    bill_depth_mm,\n    flipper_length_mm,\n    body_mass_g\n  ) %&gt;%\n  drop_na()\n\n\nglimpse(penguins_ml)\n\nRows: 342\nColumns: 5\n$ species           &lt;fct&gt; Adelie, Adelie, Adelie, Adelie, Adelie, Adelie, Adel…\n$ bill_length_mm    &lt;dbl&gt; 39.1, 39.5, 40.3, 36.7, 39.3, 38.9, 39.2, 34.1, 42.0…\n$ bill_depth_mm     &lt;dbl&gt; 18.7, 17.4, 18.0, 19.3, 20.6, 17.8, 19.6, 18.1, 20.2…\n$ flipper_length_mm &lt;int&gt; 181, 186, 195, 193, 190, 181, 195, 193, 190, 186, 18…\n$ body_mass_g       &lt;int&gt; 3750, 3800, 3250, 3450, 3650, 3625, 4675, 3475, 4250…\n\n\n\n\nSplit data into training and testing sets\n\nset.seed(123)\n\ntrain_index &lt;- createDataPartition(\n  penguins_ml$species,\n  p = 0.8,\n  list = FALSE\n)\n\ntrain_data &lt;- penguins_ml[train_index, ]\ntest_data  &lt;- penguins_ml[-train_index, ]\n\n\n\nFeature Scaling\n\npreprocess &lt;- preProcess(\n  train_data[, -1],\n  method = c(\"center\", \"scale\")\n)\n\ntrain_x &lt;- predict(\n  preprocess,\n  train_data[, -1]\n)\ntrain_x\n\n# A tibble: 275 × 4\n   bill_length_mm bill_depth_mm flipper_length_mm body_mass_g\n            &lt;dbl&gt;         &lt;dbl&gt;             &lt;dbl&gt;       &lt;dbl&gt;\n 1         -1.35         1.09              -0.572     -0.945 \n 2         -0.865        1.75              -0.785     -0.697 \n 3         -0.939        0.327             -1.43      -0.728 \n 4         -0.883        1.24              -0.429      0.575 \n 5         -1.83         0.480             -0.572     -0.914 \n 6         -0.363        1.55              -0.785      0.0479\n 7         -1.14        -0.0300            -1.07      -1.13  \n 8         -0.530        0.225             -1.35      -1.25  \n 9         -0.994        2.06              -0.714     -0.510 \n10         -1.74         2.01              -0.216      0.234 \n# ℹ 265 more rows\n\ntest_x &lt;- predict(\n  preprocess,\n  test_data[, -1]\n)\ntest_x\n\n# A tibble: 67 × 4\n   bill_length_mm bill_depth_mm flipper_length_mm body_mass_g\n            &lt;dbl&gt;         &lt;dbl&gt;             &lt;dbl&gt;       &lt;dbl&gt;\n 1         -0.902        0.785             -1.43      -0.573 \n 2         -0.827        0.123             -1.07      -0.510 \n 3         -0.679        0.429             -0.429     -1.19  \n 4         -1.14         0.0719            -1.50      -0.635 \n 5         -1.77         0.633             -1.21      -1.10  \n 6          0.380        2.21              -0.501     -0.0141\n 7         -1.12         0.735             -2.07      -1.32  \n 8         -0.567        0.887             -1.21      -0.386 \n 9         -0.957        1.45              -0.785     -0.324 \n10         -1.48         0.378             -0.785     -0.945 \n# ℹ 57 more rows\n\n\n\n\nCombine response variable\n\ntrain_nn &lt;- data.frame(\n  species = train_data$species,\n  train_x\n)\n\ntest_nn &lt;- data.frame(\n  species = test_data$species,\n  test_x\n)\n\n\n\nTrain neural network using caret\nDefine training control\n\ncontrol &lt;- trainControl(\n  method = \"cv\",\n  number = 5,\n  classProbs = TRUE\n)\n\nTrain model\n\nset.seed(123)\n\nnn_model &lt;- train(\n  species ~ .,\n  data = train_nn,\n  method = \"nnet\",\n  trControl = control,\n  tuneLength = 5,\n  trace = FALSE\n)\n\n\n\nView model results\n\nnn_model\n\nNeural Network \n\n275 samples\n  4 predictor\n  3 classes: 'Adelie', 'Chinstrap', 'Gentoo' \n\nNo pre-processing\nResampling: Cross-Validated (5 fold) \nSummary of sample sizes: 220, 220, 220, 220, 220 \nResampling results across tuning parameters:\n\n  size  decay  Accuracy   Kappa    \n  1     0e+00  0.8909091  0.8262960\n  1     1e-04  0.9418182  0.9082915\n  1     1e-03  0.8945455  0.8295085\n  1     1e-02  0.9381818  0.9029851\n  1     1e-01  0.9236364  0.8778187\n  3     0e+00  0.9781818  0.9656844\n  3     1e-04  0.9854545  0.9771184\n  3     1e-03  0.9890909  0.9828114\n  3     1e-02  0.9854545  0.9770673\n  3     1e-01  0.9854545  0.9771010\n  5     0e+00  0.9818182  0.9714280\n  5     1e-04  0.9781818  0.9657576\n  5     1e-03  0.9854545  0.9771184\n  5     1e-02  0.9854545  0.9770673\n  5     1e-01  0.9818182  0.9714343\n  7     0e+00  0.9818182  0.9714242\n  7     1e-04  0.9781818  0.9656567\n  7     1e-03  0.9818182  0.9713502\n  7     1e-02  0.9854545  0.9770673\n  7     1e-01  0.9818182  0.9714343\n  9     0e+00  0.9854545  0.9770678\n  9     1e-04  0.9818182  0.9713748\n  9     1e-03  0.9854545  0.9770432\n  9     1e-02  0.9854545  0.9770673\n  9     1e-01  0.9818182  0.9714343\n\nAccuracy was used to select the optimal model using the largest value.\nThe final values used for the model were size = 3 and decay = 0.001.\n\n\n\n\nPlot tuning results\n\nplot(nn_model)\n\n\n\n\n\n\n\n\n\n\nMake predictions\n\npredicted &lt;- predict(\n  nn_model,\n  newdata = test_nn\n)\n\n\n\nConfusion matrix\n\nconfusionMatrix(\n  predicted,\n  test_nn$species\n)\n\nConfusion Matrix and Statistics\n\n           Reference\nPrediction  Adelie Chinstrap Gentoo\n  Adelie        30         0      0\n  Chinstrap      0        13      0\n  Gentoo         0         0     24\n\nOverall Statistics\n                                     \n               Accuracy : 1          \n                 95% CI : (0.9464, 1)\n    No Information Rate : 0.4478     \n    P-Value [Acc &gt; NIR] : &lt; 2.2e-16  \n                                     \n                  Kappa : 1          \n                                     \n Mcnemar's Test P-Value : NA         \n\nStatistics by Class:\n\n                     Class: Adelie Class: Chinstrap Class: Gentoo\nSensitivity                 1.0000            1.000        1.0000\nSpecificity                 1.0000            1.000        1.0000\nPos Pred Value              1.0000            1.000        1.0000\nNeg Pred Value              1.0000            1.000        1.0000\nPrevalence                  0.4478            0.194        0.3582\nDetection Rate              0.4478            0.194        0.3582\nDetection Prevalence        0.4478            0.194        0.3582\nBalanced Accuracy           1.0000            1.000        1.0000\n\n\n\n\nVariable Importance\n\nimportance &lt;- varImp(nn_model)\n\nimportance\n\nnnet variable importance\n\n  variables are sorted by maximum importance across the classes\n                  Overall Adelie Chinstrap Gentoo\nbill_depth_mm      100.00 100.00    100.00 100.00\nbody_mass_g         76.45  76.45     76.45  76.45\nflipper_length_mm   24.54  24.54     24.54  24.54\nbill_length_mm       0.00   0.00      0.00   0.00"
   },
   {
     "objectID": "index.html",
@@ -96,5 +54,40 @@
     "title": "Software Installation",
     "section": "6. Additional resourcs",
     "text": "6. Additional resourcs\nVideo illustrations\nInstalling R\nInstalling R Studio"
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About",
+    "section": "",
+    "text": "Lecturer-in-charge: Dr Thiyanga S. Talagala, Senior Lectuer, University of Sri Jayewardenepura.\n\nLecture 1: 24 May 2026\nTopics to cover:\n\nIntroduction to R and RStudio\nData structures\nSimplifying vector creation\nHandling missing values\nLogical operators\n\nAdditional reading: Chapter 1, Chapter 2\n\n\nLecture 2: 7 July 2026\nLink to the book\n\nLogical operators: Chapter 5\nData import and export: In-class demo\nDocumenting with RMarkdown: In-class demo\nIntroduction to tidyverse: Chapter 7\ntibble, pipe operator, factors: Chapter 7\nData wrangling with tidyr and dplyr: Chapter 8\n\nScript file\nRmarkdown file\n\n\nLecture 3: 14 June 2026\ndplyr functions\nIntroduction to grammar of graphics\n\n\nLecture 4: 21 June 2026\nControl Structure\nIn class R codes\n\n\nLecture 5: 12 July 2026\nPackages to do EDA\nCaret package for machine learning - view"
+  },
+  {
+    "objectID": "lesson2.html",
+    "href": "lesson2.html",
+    "title": "Lesson 2: Documenting with Rmrkdown",
+    "section": "",
+    "text": "library(tidyverse)\nlibrary(knitr)"
+  },
+  {
+    "objectID": "lesson2.html#background-of-the-study",
+    "href": "lesson2.html#background-of-the-study",
+    "title": "Lesson 2: Documenting with Rmrkdown",
+    "section": "Background of the Study",
+    "text": "Background of the Study\nThis is an introduction to RMarkdown."
+  },
+  {
+    "objectID": "lesson2.html#objectives",
+    "href": "lesson2.html#objectives",
+    "title": "Lesson 2: Documenting with Rmrkdown",
+    "section": "Objectives",
+    "text": "Objectives"
+  },
+  {
+    "objectID": "lesson2.html#significance",
+    "href": "lesson2.html#significance",
+    "title": "Lesson 2: Documenting with Rmrkdown",
+    "section": "Significance",
+    "text": "Significance\n\nOutline\n\nItem 1\nItem 2\nItem 3"
   }
 ]

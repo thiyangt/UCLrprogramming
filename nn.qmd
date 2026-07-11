@@ -1,0 +1,153 @@
+---
+title: "Neural Network with R"
+editor: source
+---
+
+# Research question:
+
+"Can penguin species be predicted using physical measurements such as bill length, bill depth, flipper length, and body mass?"
+
+# Packages
+
+```{r}
+library(palmerpenguins)
+library(caret)
+library(nnet)
+library(tidyverse)
+```
+
+# Prepare the dataset
+
+```{r}
+
+data(penguins)
+penguins_ml <- penguins %>%
+  select(
+    species,
+    bill_length_mm,
+    bill_depth_mm,
+    flipper_length_mm,
+    body_mass_g
+  ) %>%
+  drop_na()
+```
+
+```{r}
+glimpse(penguins_ml)
+```
+
+# Split data into training and testing sets
+
+```{r}
+set.seed(123)
+
+train_index <- createDataPartition(
+  penguins_ml$species,
+  p = 0.8,
+  list = FALSE
+)
+
+train_data <- penguins_ml[train_index, ]
+test_data  <- penguins_ml[-train_index, ]
+```
+
+# Feature Scaling
+
+```{r}
+preprocess <- preProcess(
+  train_data[, -1],
+  method = c("center", "scale")
+)
+
+train_x <- predict(
+  preprocess,
+  train_data[, -1]
+)
+train_x
+
+test_x <- predict(
+  preprocess,
+  test_data[, -1]
+)
+test_x
+```
+
+# Combine response variable
+
+```{r}
+train_nn <- data.frame(
+  species = train_data$species,
+  train_x
+)
+
+test_nn <- data.frame(
+  species = test_data$species,
+  test_x
+)
+```
+
+# Train neural network using caret
+
+Define training control
+
+```{r}
+control <- trainControl(
+  method = "cv",
+  number = 5,
+  classProbs = TRUE
+)
+```
+
+Train model
+
+```{r}
+set.seed(123)
+
+nn_model <- train(
+  species ~ .,
+  data = train_nn,
+  method = "nnet",
+  trControl = control,
+  tuneLength = 5,
+  trace = FALSE
+)
+```
+
+# View model results
+
+```{r}
+nn_model
+```
+
+# Plot tuning results
+
+```{r}
+plot(nn_model)
+```
+
+# Make predictions
+
+```{r}
+predicted <- predict(
+  nn_model,
+  newdata = test_nn
+)
+```
+
+# Confusion matrix
+
+```{r}
+confusionMatrix(
+  predicted,
+  test_nn$species
+)
+```
+
+# Variable Importance
+
+```{r}
+importance <- varImp(nn_model)
+
+importance
+```
+

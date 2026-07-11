@@ -4,7 +4,7 @@ title: "About"
 
 Lecturer-in-charge: [Dr Thiyanga S. Talagala, Senior Lectuer, University of Sri Jayewardenepura](https://thiyanga.netlify.app/).
 
-## Lecture 1: 24 May 2026
+# Lecture 1: 24 May 2026
 
 Topics to cover:
 
@@ -20,7 +20,7 @@ Topics to cover:
 
 Additional reading: [Chapter 1, Chapter 2](https://thiyangt.github.io/rbook/)
 
-## Lecture 2: 7 July 2026
+# Lecture 2: 7 July 2026
 
 Link to the [book](https://thiyangt.github.io/rbook/)
 
@@ -51,3 +51,9 @@ Introduction to grammar of graphics
 [Control Structure](/Rcontrolstructures.pdf)
 
 [In class R codes](/June212026.R)
+
+# Lecture 5: 12 July 2026
+
+Packages to do EDA
+
+Caret package for machine learning - [view](/nn.html)
