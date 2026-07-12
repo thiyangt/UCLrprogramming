@@ -1,0 +1,60 @@
+---
+title: "`funModeling` package"
+---
+
+
+## Packages
+
+```{r}
+library(funModeling) 
+```
+
+## Data
+
+```{r}
+data("penguins")
+```
+
+## Checking NA, zeros, data type and unique values
+
+
+```{r}
+data_status <- df_status(penguins) 
+data_status
+```
+
+## Cross plots: with qualitative variables
+
+Constraint: Target variable must have only 2 values. If it has NA values, they will be removed.
+
+```{r}
+p1 <- cross_plot(penguins, input="species", target="sex")
+```
+
+## cross plots: with quantitative variables
+
+```{r}
+cross_plot(penguins, input="bill_len", target="sex")
+```
+
+## Get advanced metrics for numeric columns only
+
+
+```{r}
+numerical_stats <- profiling_num(penguins)
+numerical_stats
+```
+
+# Get frequency percentages for categoric variables
+
+```{r}
+freq(penguins)
+```
+
+Reading: [https://cran.r-project.org/web/packages/funModeling/vignettes/funModeling_quickstart.html](https://cran.r-project.org/web/packages/funModeling/vignettes/funModeling_quickstart.html)
+
+# Visualise Numerical DIstributions
+
+```{r}
+plot_num(penguins)
+```

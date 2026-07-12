@@ -60,7 +60,56 @@
     "href": "about.html",
     "title": "About",
     "section": "",
-    "text": "Lecturer-in-charge: Dr Thiyanga S. Talagala, Senior Lectuer, University of Sri Jayewardenepura.\n\nLecture 1: 24 May 2026\nTopics to cover:\n\nIntroduction to R and RStudio\nData structures\nSimplifying vector creation\nHandling missing values\nLogical operators\n\nAdditional reading: Chapter 1, Chapter 2\n\n\nLecture 2: 7 July 2026\nLink to the book\n\nLogical operators: Chapter 5\nData import and export: In-class demo\nDocumenting with RMarkdown: In-class demo\nIntroduction to tidyverse: Chapter 7\ntibble, pipe operator, factors: Chapter 7\nData wrangling with tidyr and dplyr: Chapter 8\n\nScript file\nRmarkdown file\n\n\nLecture 3: 14 June 2026\ndplyr functions\nIntroduction to grammar of graphics\n\n\nLecture 4: 21 June 2026\nControl Structure\nIn class R codes\n\n\nLecture 5: 12 July 2026\nPackages to do EDA\nCaret package for machine learning - view"
+    "text": "Lecturer-in-charge: Dr Thiyanga S. Talagala, Senior Lectuer, University of Sri Jayewardenepura.\n\nLecture 1: 24 May 2026\nTopics to cover:\n\nIntroduction to R and RStudio\nData structures\nSimplifying vector creation\nHandling missing values\nLogical operators\n\nAdditional reading: Chapter 1, Chapter 2\n\n\nLecture 2: 7 July 2026\nLink to the book\n\nLogical operators: Chapter 5\nData import and export: In-class demo\nDocumenting with RMarkdown: In-class demo\nIntroduction to tidyverse: Chapter 7\ntibble, pipe operator, factors: Chapter 7\nData wrangling with tidyr and dplyr: Chapter 8\n\nScript file\nRmarkdown file\n\n\nLecture 3: 14 June 2026\ndplyr functions\nIntroduction to grammar of graphics\n\n\nLecture 4: 21 June 2026\nControl Structure\nIn class R codes\n\n\nLecture 5: 12 July 2026\nPackages to do EDA\nCaret package for machine learning - view\n\n\nfunModelling\nview"
+  },
+  {
+    "objectID": "funmodelling.html",
+    "href": "funmodelling.html",
+    "title": "funModeling package",
+    "section": "",
+    "text": "library(funModeling) \n\nLoading required package: Hmisc\n\n\n\nAttaching package: 'Hmisc'\n\n\nThe following objects are masked from 'package:base':\n\n    format.pval, units\n\n\nfunModeling v.1.9.5 :)\nExamples and tutorials at livebook.datascienceheroes.com\n / Now in Spanish: librovivodecienciadedatos.ai"
+  },
+  {
+    "objectID": "funmodelling.html#packages",
+    "href": "funmodelling.html#packages",
+    "title": "funModeling package",
+    "section": "",
+    "text": "library(funModeling) \n\nLoading required package: Hmisc\n\n\n\nAttaching package: 'Hmisc'\n\n\nThe following objects are masked from 'package:base':\n\n    format.pval, units\n\n\nfunModeling v.1.9.5 :)\nExamples and tutorials at livebook.datascienceheroes.com\n / Now in Spanish: librovivodecienciadedatos.ai"
+  },
+  {
+    "objectID": "funmodelling.html#data",
+    "href": "funmodelling.html#data",
+    "title": "funModeling package",
+    "section": "Data",
+    "text": "Data\n\ndata(\"penguins\")"
+  },
+  {
+    "objectID": "funmodelling.html#checking-na-zeros-data-type-and-unique-values",
+    "href": "funmodelling.html#checking-na-zeros-data-type-and-unique-values",
+    "title": "funModeling package",
+    "section": "Checking NA, zeros, data type and unique values",
+    "text": "Checking NA, zeros, data type and unique values\n\ndata_status &lt;- df_status(penguins) \n\n     variable q_zeros p_zeros q_na p_na q_inf p_inf    type unique\n1     species       0       0    0 0.00     0     0  factor      3\n2      island       0       0    0 0.00     0     0  factor      3\n3    bill_len       0       0    2 0.58     0     0 numeric    164\n4    bill_dep       0       0    2 0.58     0     0 numeric     80\n5 flipper_len       0       0    2 0.58     0     0 integer     55\n6   body_mass       0       0    2 0.58     0     0 integer     94\n7         sex       0       0   11 3.20     0     0  factor      2\n8        year       0       0    0 0.00     0     0 integer      3\n\ndata_status\n\n     variable q_zeros p_zeros q_na p_na q_inf p_inf    type unique\n1     species       0       0    0 0.00     0     0  factor      3\n2      island       0       0    0 0.00     0     0  factor      3\n3    bill_len       0       0    2 0.58     0     0 numeric    164\n4    bill_dep       0       0    2 0.58     0     0 numeric     80\n5 flipper_len       0       0    2 0.58     0     0 integer     55\n6   body_mass       0       0    2 0.58     0     0 integer     94\n7         sex       0       0   11 3.20     0     0  factor      2\n8        year       0       0    0 0.00     0     0 integer      3"
+  },
+  {
+    "objectID": "funmodelling.html#cross-plots-with-qualitative-variables",
+    "href": "funmodelling.html#cross-plots-with-qualitative-variables",
+    "title": "funModeling package",
+    "section": "Cross plots: with qualitative variables",
+    "text": "Cross plots: with qualitative variables\nConstraint: Target variable must have only 2 values. If it has NA values, they will be removed.\n\np1 &lt;- cross_plot(penguins, input=\"species\", target=\"sex\")\n\nWarning in remove_na_target(data, target = target): There were removed 11 rows\nwith NA values in target variable 'sex'.\n\n\nWarning: The `&lt;scale&gt;` argument of `guides()` cannot be `FALSE`. Use \"none\" instead as\nof ggplot2 3.3.4.\nℹ The deprecated feature was likely used in the funModeling package.\n  Please report the issue at &lt;https://github.com/pablo14/funModeling/issues&gt;."
+  },
+  {
+    "objectID": "funmodelling.html#cross-plots-with-quantitative-variables",
+    "href": "funmodelling.html#cross-plots-with-quantitative-variables",
+    "title": "funModeling package",
+    "section": "cross plots: with quantitative variables",
+    "text": "cross plots: with quantitative variables\n\ncross_plot(penguins, input=\"bill_len\", target=\"sex\")\n\nWarning in remove_na_target(data, target = target): There were removed 11 rows\nwith NA values in target variable 'sex'.\n\n\nPlotting transformed variable 'bill_len' with 'equal_freq', (too many values). Disable with 'auto_binning=FALSE'"
+  },
+  {
+    "objectID": "funmodelling.html#get-advanced-metrics-for-numeric-columns-only",
+    "href": "funmodelling.html#get-advanced-metrics-for-numeric-columns-only",
+    "title": "funModeling package",
+    "section": "Get advanced metrics for numeric columns only",
+    "text": "Get advanced metrics for numeric columns only\n\nnumerical_stats &lt;- profiling_num(penguins)\nnumerical_stats\n\n     variable       mean     std_dev variation_coef     p_01   p_05     p_25\n1    bill_len   43.92193   5.4595837   0.1243019998   34.041   35.7   39.225\n2    bill_dep   17.15117   1.9747932   0.1151404367   13.441   13.9   15.600\n3 flipper_len  200.91520  14.0617137   0.0699883003  178.000  181.0  190.000\n4   body_mass 4201.75439 801.9545357   0.1908618310 2900.000 3150.0 3550.000\n5        year 2008.02907   0.8183559   0.0004075419 2007.000 2007.0 2007.000\n     p_50   p_75     p_95     p_99    skewness kurtosis      iqr\n1   44.45   48.5   51.995   55.513  0.05288481 2.119235    9.275\n2   17.30   18.7   20.000   21.100 -0.14283463 2.088845    3.100\n3  197.00  213.0  225.000  230.000  0.34416383 2.012566   23.000\n4 4050.00 4750.0 5650.000 5979.500  0.46826396 2.273757 1200.000\n5 2008.00 2009.0 2009.000 2009.000 -0.05349321 1.499457    2.000\n          range_98     range_80\n1 [34.041, 55.513] [36.6, 50.8]\n2   [13.441, 21.1] [14.3, 19.5]\n3       [178, 230] [185, 220.9]\n4   [2900, 5979.5] [3300, 5400]\n5     [2007, 2009] [2007, 2009]"
   },
   {
     "objectID": "lesson2.html",

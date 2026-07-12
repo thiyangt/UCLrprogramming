@@ -57,3 +57,7 @@ Introduction to grammar of graphics
 Packages to do EDA
 
 Caret package for machine learning - [view](/nn.html)
+
+# funModelling
+
+[view](/funmodelling.html)
